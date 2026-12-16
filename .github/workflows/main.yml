@@ -1,0 +1,28 @@
+name: Build Flipper Application (.fap)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: # Позволяет запускать сборку вручную во вкладке Actions
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачивание кода репозитория
+        uses: actions/checkout@v4
+
+      - name: Сборка .fap через uFBT
+        id: build_fap
+        uses: flipperdevices/flipper-build-fap@v1
+        with:
+          app-dir: 'src/nRF24_jammer' # Путь к папке с исходниками и application.fam
+
+      - name: Загрузка готового .fap файла в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: nRF24_jammer-fap
+          path: ${{ steps.build_fap.outputs.fap-path }}
