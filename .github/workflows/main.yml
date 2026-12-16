@@ -20,7 +20,7 @@ jobs:
         uses: flipperdevices/flipperzero-ufbt-action@v0.1
         with:
           app-dir: 'src/nRF24_jammer'
-          sdk-branch: '0.103.0'
+          sdk-branch: '0.105.0'
 
       - name: Загрузка готового .fap файла в артефакты
         uses: actions/upload-artifact@v4
