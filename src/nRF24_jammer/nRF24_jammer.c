@@ -8,6 +8,28 @@
 #include <storage/storage.h>
 #include <toolbox/stream/file_stream.h>
 #include "fz_nrf24_jammer_icons.h"
+#include <string.h>
+
+char* strtok(char* str, const char* delim) {
+    static char* last = NULL;
+    if(str) last = str;
+    if(!last) return NULL;
+    char* start = last;
+    while(*start && strchr(delim, *start)) start++;
+    if(!*start) {
+        last = NULL;
+        return NULL;
+    }
+    char* end = start;
+    while(*end && !strchr(delim, *end)) end++;
+    if(*end) {
+        *end = '\0';
+        last = end + 1;
+    } else {
+        last = NULL;
+    }
+    return start;
+}
 
 #define TAG "nRF24_jammer_app"
 #define HOLD_DELAY_MS 100
